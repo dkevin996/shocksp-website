@@ -1,0 +1,323 @@
+<!doctype html>
+<!--
+  沙克体育下载页：分享图上的二维码都指到这里（shocksp.com/d?r=分享码&c=卡片类型&m=编号）。
+  - 认手机：苹果手机先给 App Store，安卓先给 Google Play
+  - 在微信、小红书里打开：顶上提示“在浏览器打开”（这两个 App 里点商店链接常常没反应）
+  - 已经装了 App：点“打开沙克体育”直接到分享的那场比赛、那条资讯
+  - 下载按钮带上分享码，以后能算出哪张图带来了下载
+  上架后只改下面 STORE 里的三项。口号和 App 里一致（src/data/config.ts 的 CONFIG.share）。
+-->
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>沙克体育 · 海外球迷，用沙克</title>
+    <meta name="description" content="华人球迷的中文体育 App：五大联赛、欧冠、NBA 全中文比分和数据，官方消息第一时间，美加转播在哪看一查就有。" />
+    <meta name="theme-color" content="#FFFFFF" />
+    <meta property="og:title" content="沙克体育 · 海外球迷，用沙克" />
+    <meta property="og:description" content="华人球迷的中文体育 App" />
+    <meta property="og:image" content="https://shocksp.com/d/icon.png" />
+    <meta property="og:url" content="https://shocksp.com/d" />
+    <link rel="icon" href="logo.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icon.png" />
+    <style>
+      :root {
+        --orange: #ff6800;
+        --orange-text: #cc4e00;
+        --orange-soft: #fff1e8;
+        --text: #1f1f1f;
+        --mid: #333333;
+        --sub: #707070;
+        --bg: #f4f4f5;
+        --black: #111827;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .page {
+        max-width: 440px;
+        margin: 0 auto;
+        min-height: 100vh;
+        padding: 0 20px calc(28px + env(safe-area-inset-bottom));
+        display: flex;
+        flex-direction: column;
+      }
+      .tip {
+        display: none;
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        margin: 0 -20px;
+        padding: 12px 56px 12px 20px;
+        background: var(--black);
+        color: #fff;
+        font-size: 15px;
+        line-height: 22px;
+      }
+      .tip b {
+        color: #ffb37a;
+        font-weight: 600;
+      }
+      .tip::after {
+        content: '';
+        position: absolute;
+        right: 22px;
+        top: 6px;
+        width: 14px;
+        height: 14px;
+        border-top: 2px solid #fff;
+        border-right: 2px solid #fff;
+        transform: rotate(-45deg);
+      }
+      .show-tip .tip {
+        display: block;
+      }
+      .hero {
+        padding-top: 44px;
+        text-align: center;
+      }
+      .logo {
+        width: 88px;
+        height: 88px;
+        display: block;
+        margin: 0 auto;
+        border-radius: 22px;
+        background: #fff;
+        padding: 10px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      }
+      .brand {
+        margin: 14px 0 0;
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        color: var(--mid);
+      }
+      h1 {
+        margin: 26px 0 0;
+        font-size: 34px;
+        line-height: 44px;
+        font-weight: 700;
+        letter-spacing: 1px;
+      }
+      .tagline {
+        margin: 8px 0 0;
+        font-size: 17px;
+        line-height: 24px;
+        color: var(--mid);
+      }
+      .points {
+        margin: 32px 0 0;
+        padding: 6px 18px;
+        list-style: none;
+        background: #fff;
+        border-radius: 18px;
+      }
+      .points li {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        padding: 14px 0;
+        font-size: 15px;
+        line-height: 22px;
+        color: var(--mid);
+      }
+      .points li + li {
+        border-top: 1px solid #ededed;
+      }
+      .points i {
+        flex: none;
+        width: 8px;
+        height: 8px;
+        margin-top: 7px;
+        border-radius: 4px;
+        border: 2px solid var(--orange);
+      }
+      .points b {
+        display: block;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .buttons {
+        margin-top: 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        height: 54px;
+        border-radius: 27px;
+        font-size: 17px;
+        font-weight: 600;
+        text-decoration: none;
+        background: var(--black);
+        color: #fff;
+        border: 1px solid var(--black);
+      }
+      .btn svg {
+        width: 22px;
+        height: 22px;
+        fill: currentColor;
+      }
+      .btn.second {
+        background: #fff;
+        color: var(--text);
+        border-color: #d4d4d8;
+      }
+      .btn.soon {
+        background: #fff;
+        color: var(--sub);
+        border-color: #e4e4e7;
+        pointer-events: none;
+      }
+      .open {
+        display: none;
+        margin-top: 4px;
+        height: 48px;
+        border-radius: 24px;
+        border: 1px solid var(--orange);
+        color: var(--orange-text);
+        background: #fff;
+        font-size: 16px;
+        font-weight: 600;
+        text-decoration: none;
+        align-items: center;
+        justify-content: center;
+      }
+      .has-app .open {
+        display: flex;
+      }
+      .foot {
+        margin-top: auto;
+        padding-top: 36px;
+        text-align: center;
+        font-size: 12px;
+        line-height: 18px;
+        color: var(--sub);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="tip" id="tip"></div>
+      <div class="hero">
+        <img class="logo" src="logo.svg" alt="沙克体育" />
+        <p class="brand" data-t="沙克体育">沙克体育</p>
+        <h1 data-t="海外球迷，用沙克">海外球迷，用沙克</h1>
+        <p class="tagline" data-t="华人球迷的中文体育 App">华人球迷的中文体育 App</p>
+      </div>
+      <ul class="points">
+        <li>
+          <i></i>
+          <span><b data-t="全中文比分和数据">全中文比分和数据</b><span data-t="五大联赛、欧冠、NBA，球员名、技术统计都是中文">五大联赛、欧冠、NBA，球员名、技术统计都是中文</span></span>
+        </li>
+        <li>
+          <i></i>
+          <span><b data-t="官方消息第一时间">官方消息第一时间</b><span data-t="主队动态、伤停、首发，都有中文">主队动态、伤停、首发，都有中文</span></span>
+        </li>
+        <li>
+          <i></i>
+          <span><b data-t="在哪看一查就有">在哪看一查就有</b><span data-t="美国、加拿大每场比赛的转播平台">美国、加拿大每场比赛的转播平台</span></span>
+        </li>
+      </ul>
+      <div class="buttons" id="buttons">
+        <a class="btn" id="ios" href="#">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.73c-.02-2.24 1.83-3.32 1.91-3.37-1.04-1.52-2.66-1.73-3.24-1.75-1.38-.14-2.69.81-3.39.81-.7 0-1.78-.79-2.92-.77-1.5.02-2.89.87-3.66 2.22-1.56 2.71-.4 6.72 1.12 8.92.74 1.08 1.63 2.29 2.79 2.24 1.12-.04 1.54-.72 2.89-.72 1.35 0 1.73.72 2.91.7 1.2-.02 1.96-1.1 2.7-2.18.85-1.25 1.2-2.46 1.22-2.52-.03-.01-2.33-.9-2.35-3.57zM14.15 6.15c.62-.75 1.03-1.79.92-2.83-.89.04-1.97.59-2.6 1.34-.57.66-1.07 1.72-.94 2.74.99.08 2-.5 2.62-1.25z" /></svg>
+          <span></span>
+        </a>
+        <a class="btn second" id="android" href="#">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 2.6c-.2.2-.3.5-.3.9v17c0 .4.1.7.3.9l.1.1 9.5-9.5v-.2L4.3 2.5l-.1.1zm12.8 12.6-3.2-3.2v-.2l3.2-3.2.1.1 3.8 2.1c1.1.6 1.1 1.6 0 2.2l-3.8 2.1-.1.1zm-.1.1L13.7 12l-9.5 9.4c.4.4.9.4 1.6.1l11.1-6.2m0-10.4L5.8 2.6c-.7-.4-1.2-.3-1.6.1l9.5 9.3 3.2-3.1z" /></svg>
+          <span></span>
+        </a>
+        <a class="open" id="open" href="#" data-t="已经装了沙克体育？直接打开">已经装了沙克体育？直接打开</a>
+      </div>
+      <p class="foot">shocksports LLC · shocksp.com</p>
+    </div>
+    <script src="links.js"></script>
+    <script>
+      (function () {
+        // 上架后填这三项：App Store 链接、苹果推广链接用的 pt（App Store Connect 里看）、Google Play 链接。空着就显示“即将上架”
+        const STORE = {
+          ios: '',
+          iosPt: '',
+          android: '',
+        };
+        const SCHEME = 'shocksports';
+
+        const D = window.ShockDownload;
+        const share = D.parseShare(location.search);
+        const env = D.detect(navigator.userAgent);
+        const hant = D.traditional(navigator.language);
+
+        // 繁体用户：页面上的字换成繁体（只有这几句，直接写对照）
+        const HANT = {
+          沙克体育: '沙克體育',
+          '海外球迷，用沙克': '海外球迷，用沙克',
+          '华人球迷的中文体育 App': '華人球迷的中文體育 App',
+          全中文比分和数据: '全中文比分和數據',
+          '五大联赛、欧冠、NBA，球员名、技术统计都是中文': '五大聯賽、歐冠、NBA，球員名、技術統計都是中文',
+          官方消息第一时间: '官方消息第一時間',
+          '主队动态、伤停、首发，都有中文': '主隊動態、傷停、首發，都有中文',
+          在哪看一查就有: '在哪看一查就有',
+          '美国、加拿大每场比赛的转播平台': '美國、加拿大每場比賽的轉播平台',
+          '已经装了沙克体育？直接打开': '已經裝了沙克體育？直接打開',
+          'App Store 下载': 'App Store 下載',
+          'Google Play 下载': 'Google Play 下載',
+          '即将上架 App Store': '即將上架 App Store',
+          '即将上架 Google Play': '即將上架 Google Play',
+          '点右上角 <b>···</b>，选<b>「在浏览器打开」</b>就能下载': '點右上角 <b>···</b>，選<b>「在瀏覽器打開」</b>就能下載',
+        };
+        const tr = function (s) {
+          return hant && HANT[s] ? HANT[s] : s;
+        };
+        if (hant) {
+          document.documentElement.lang = 'zh-Hant';
+          document.querySelectorAll('[data-t]').forEach(function (el) {
+            el.textContent = tr(el.getAttribute('data-t'));
+          });
+        }
+
+        // 下载按钮：有链接的写“下载”，还没上架的写“即将上架”；安卓手机把 Google Play 放上面
+        const links = D.storeLinks(STORE, share);
+        const setBtn = function (id, url, name) {
+          const el = document.getElementById(id);
+          el.querySelector('span').textContent = tr(url ? name + ' 下载' : '即将上架 ' + name);
+          if (url) el.href = url;
+          else el.classList.add('soon');
+          return el;
+        };
+        const ios = setBtn('ios', links.ios, 'App Store');
+        const android = setBtn('android', links.android, 'Google Play');
+        if (env.os === 'android') {
+          ios.parentNode.insertBefore(android, ios);
+          android.classList.remove('second');
+          if (!android.classList.contains('soon')) ios.classList.add('second');
+        }
+
+        // 扫的是哪张分享图，就打开 App 里的那一页
+        if (share.c) {
+          document.body.classList.add('has-app');
+          document.getElementById('open').href = D.appLink(SCHEME, share);
+        }
+
+        // 微信、小红书里：顶上提示用浏览器打开
+        if (env.inApp) {
+          document.body.classList.add('show-tip');
+          document.getElementById('tip').innerHTML = tr('点右上角 <b>···</b>，选<b>「在浏览器打开」</b>就能下载');
+        }
+      })();
+    </script>
+  </body>
+</html>
