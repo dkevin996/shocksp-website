@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://shocksp.com/sitemap.xml

@@ -3,59 +3,74 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Shocksports LLC</title>
-  <meta name="description" content="Shocksports LLC is building a sports news app for Chinese-speaking fans in North America.">
-  <style>
-    :root { --text: #1a1a1a; --muted: #5f6368; --line: #e5e5e5; --accent: #0b5cad; }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--text); background: #fff; line-height: 1.6; }
-    .wrap { max-width: 680px; margin: 0 auto; padding: 0 24px; }
-    header { border-bottom: 1px solid var(--line); }
-    header .wrap { display: flex; justify-content: space-between; align-items: center; height: 64px; }
-    .brand { font-weight: 600; font-size: 18px; color: var(--text); text-decoration: none; }
-    header a.contact { color: var(--muted); text-decoration: none; font-size: 15px; }
-    main { padding: 72px 0 64px; }
-    h1 { font-size: 34px; line-height: 1.25; margin: 0 0 20px; font-weight: 600; }
-    p { font-size: 17px; margin: 0 0 16px; }
-    .badge { display: inline-block; margin-top: 12px; padding: 8px 14px; border-radius: 8px; background: #eef4fb; color: var(--accent); font-size: 15px; }
-    section.contact { border-top: 1px solid var(--line); padding: 40px 0 56px; }
-    section.contact h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 8px; font-weight: 600; }
-    a { color: var(--accent); }
-    footer { border-top: 1px solid var(--line); padding: 24px 0; color: var(--muted); font-size: 14px; }
-    footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-    footer a { color: var(--muted); }
-    @media (max-width: 520px) { h1 { font-size: 28px; } main { padding: 48px 0 40px; } }
-  </style>
+  <title>Shock Sports | Chinese-language soccer and NBA app by shocksports LLC</title>
+  <meta name="description" content="shocksports LLC develops Shock Sports, a mobile app that brings soccer and NBA scores, statistics and news to Chinese-speaking fans living outside China.">
+  <link rel="canonical" href="https://shocksp.com/">
+  <meta property="og:title" content="Shock Sports | Chinese-language soccer and NBA app by shocksports LLC">
+  <meta property="og:description" content="shocksports LLC develops Shock Sports, a mobile app that brings soccer and NBA scores, statistics and news to Chinese-speaking fans living outside China.">
+  <meta property="og:url" content="https://shocksp.com/">
+  <meta property="og:image" content="https://shocksp.com/d/icon.png">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/d/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/d/icon.png">
+  <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-  <header>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
     <div class="wrap">
-      <a class="brand" href="/">Shocksports LLC</a>
-      <a class="contact" href="mailto:support@shocksp.com">Contact</a>
+      <a class="brand" href="/"><img src="/d/logo.svg" alt="" width="36" height="36"><span>Shock Sports<small lang="zh-Hans">沙克体育</small></span></a>
+      <nav class="menu" aria-label="Main"><a href="/" aria-current="page">Home</a><a href="/product.html">Product</a><a href="/about.html">Company</a><a href="/contact.html">Contact</a><a class="lang" href="/zh/" lang="zh-Hans">中文</a></nav>
     </div>
   </header>
-
-  <main>
-    <div class="wrap">
-      <h1>Sports news for Chinese-speaking fans in North America</h1>
-      <p>Shocksports LLC is building a mobile app for Chinese-speaking sports fans in North America.</p>
-      <p>The app will bring short, timely soccer and basketball news, along with match schedules, in Chinese.</p>
-      <p>It is currently in development.</p>
-      <span class="badge">Coming soon to the App Store</span>
-    </div>
+  <main id="main">
+<section class="hero"><div class="wrap split">
+  <div>
+    <p class="slogan" lang="zh-Hans"><strong>海外球迷，用沙克</strong><span>华人球迷的中文体育 App</span></p>
+    <h1>Soccer and NBA coverage, entirely in Chinese</h1>
+    <p class="lead">shocksports LLC is a California software company. We develop Shock Sports (沙克体育), a mobile app that brings live scores, statistics and sports news to Chinese-speaking fans living outside China.</p>
+    <p class="actions"><a class="btn" href="/product.html">See the product</a><a class="btn plain" href="/about.html">About the company</a></p>
+  </div>
+  <div class="phones"><img class="phone" src="/assets/app-home.webp" alt="Shock Sports match screen in Chinese, listing live and upcoming soccer and NBA games" width="780" height="1688"><img class="phone" src="/assets/app-stats.webp" alt="Match statistics in Chinese comparing expected goals, possession and shots" width="780" height="1688"></div>
+</div></section>
+<section><div class="wrap">
+  <h2>What the app does</h2>
+  <div class="grid">
+    <div class="card"><h3>Scores and match detail</h3><p>Live scores, timelines, lineups, team statistics and player box scores for soccer and the NBA, with kickoff times in the fan's own time zone.</p></div>
+    <div class="card"><h3>Tables and statistics</h3><p>Standings, player rankings, fixtures and results, plus team and player pages with season-by-season history.</p></div>
+    <div class="card"><h3>News in Chinese</h3><p>Short Chinese summaries of team announcements, injuries, results and completed transfers. Each story names its sources.</p></div>
+    <div class="card"><h3>Your teams first</h3><p>Fans follow clubs, national teams, leagues and players, and see those matches and stories at the top.</p></div>
+    <div class="card"><h3>Ace of the Day (今日王牌)</h3><p>A free daily game: pick one player from that day's matches and earn points from how they perform. There is no entry fee and there are no cash prizes.</p></div>
+    <div class="card"><h3>Simplified and Traditional</h3><p>The app works in both scripts, and player and team names can follow Mainland, Hong Kong or Taiwan usage.</p></div>
+  </div>
+</div></section>
+<section class="tint"><div class="wrap split">
+  <div>
+    <h2>Why we are building it</h2>
+    <p>Millions of Chinese speakers live outside China, and many of them follow the Premier League, the Champions League and the NBA. Many sports apps available to them are in English, while many Chinese apps are designed around viewers in China.</p>
+    <p>That leaves everyday gaps. A familiar player appears under an unfamiliar spelling. Game times are in the wrong time zone. Broadcast listings are for another country.</p>
+    <p>Shock Sports is designed for these fans from the start, with Chinese names, local times and US broadcast information.</p>
+  </div>
+  <div class="phones one"><img class="phone" src="/assets/app-match.webp" alt="Match timeline in Chinese with goals, a booking, a VAR decision and a substitution" width="780" height="1688" loading="lazy"></div>
+</div></section>
+<section><div class="wrap">
+  <h2>Where the product stands</h2>
+  <p>The iPhone and Android apps are built and in testing. We are fixing issues found by testers and preparing both versions for public release.</p>
+  <p>For product, press or business questions, write to <a href="mailto:support@shocksp.com">support@shocksp.com</a> or see our <a href="/contact.html">contact page</a>.</p>
+</div></section>
   </main>
-
-  <section class="contact">
+  <footer class="foot">
     <div class="wrap">
-      <h2>Contact</h2>
-      <p>Questions or support: <a href="mailto:support@shocksp.com">support@shocksp.com</a></p>
-    </div>
-  </section>
-
-  <footer>
-    <div class="wrap">
-      <span>&copy; 2026 Shocksports LLC. All rights reserved.</span>
-      <a href="/privacy.html">Privacy Policy</a>
+      <div class="cols">
+        <div>
+          <strong>shocksports LLC</strong>
+          <address>2108 N St Ste N<br>Sacramento, CA 95816<br>United States</address>
+          <a href="mailto:support@shocksp.com">support@shocksp.com</a>
+        </div>
+        <nav aria-label="Footer"><a href="/product.html">Product</a><a href="/about.html">Company</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Use</a><a href="/zh/">中文</a></nav>
+      </div>
+      <p class="fine">Team, league and competition names belong to their respective owners and are used only for identification. shocksports LLC is not affiliated with any league, team or governing body.</p>
+      <p class="fine">&copy; 2026 shocksports LLC. All rights reserved.</p>
     </div>
   </footer>
 </body>
